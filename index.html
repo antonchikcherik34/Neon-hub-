@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON//HUB — Discord Server</title>
+  <style>
+    :root {
+      --bg-dark: #090614;
+      --bg-card: rgba(18, 12, 36, 0.86);
+      --cyan: #00f5ff;
+      --magenta: #ff2a85;
+      --purple: #9d4edd;
+      --text-main: #f5f3ff;
+      --text-muted: #b8b0d8;
+      --border-glow: rgba(0, 245, 255, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 42, 133, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.2), transparent 45%),
+        linear-gradient(180deg, #090614 0%, #140929 55%, #090614 100%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 45vh;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.16) 1px, transparent 1px);
+      background-size: 44px 44px;
+      transform: perspective(500px) rotateX(58deg);
+      transform-origin: bottom;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header.hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.14), 0 0 48px rgba(255, 42, 133, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-n {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1a0b36, #0b192c);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.55), inset 0 0 12px rgba(255, 42, 133, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      text-shadow: 0 0 12px var(--cyan), 2px 2px 0 var(--magenta);
+      flex-shrink: 0;
+    }
+
+    .hero-title-wrap h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--cyan), #ffffff, var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title-wrap p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--magenta), var(--purple));
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.45);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 26px rgba(255, 42, 133, 0.75);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 245, 255, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 255, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 245, 255, 0.18);
+    }
+
+    section.block {
+      background: var(--bg-card);
+      border: 1px solid rgba(157, 78, 221, 0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .block-header h2 {
+      font-size: 1.25rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(0, 245, 255, 0.16);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .game-card {
+      background: rgba(11, 7, 24, 0.85);
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--magenta);
+      transform: translateY(-2px);
+    }
+
+    .game-card.hidden {
+      display: none;
+    }
+
+    .game-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--magenta);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .game-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .game-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .channel-list,
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .channel-item,
+    .step-item {
+      background: rgba(11, 7, 24, 0.78);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .channel-item.voice {
+      border-left-color: var(--magenta);
+    }
+
+    .channel-name {
+      font-weight: 700;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .channel-item.voice .channel-name {
+      color: var(--magenta);
+    }
+
+    .owner-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(11, 7, 24, 0.82);
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .badge-king {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 42, 133, 0.18);
+      color: #ff77b2;
+      border: 1px solid rgba(255, 42, 133, 0.5);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    input,
+    select,
+    textarea {
+      background: rgba(9, 6, 20, 0.9);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .output-box {
+      background: rgba(7, 4, 16, 0.95);
+      border: 1px dashed rgba(0, 245, 255, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      color: #e6faff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 10, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #120a26;
+      border: 1px solid var(--cyan);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 35px rgba(0, 245, 255, 0.25);
+    }
+
+    .modal-card h3 {
+      color: var(--cyan);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .invite-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .invite-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #140a2c;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="avatar-n" aria-label="N">N</div>
+        <div class="hero-title-wrap">
+          <h1>NEON//HUB</h1>
+          <p>Неоновый игровой хаб для совместных каток, общения, клипов и ламповых вечеров в Discord.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="openInviteBtn">Вступить в Discord</button>
+        <a href="#anketa" class="btn btn-secondary">Собрать анкету</a>
+      </div>
+    </header>
+
+    <section class="block" id="games">
+      <div class="block-header">
+        <h2>Игры хаба</h2>
+        <div class="filters" role="group" aria-label="Фильтр игр">
+          <button type="button" class="filter-btn active" data-filter="all">Все</button>
+          <button type="button" class="filter-btn" data-filter="shooter">Шутеры</button>
+          <button type="button" class="filter-btn" data-filter="sandbox">Песочницы и пати</button>
+        </div>
+      </div>
+      <div class="games-grid">
+        <article class="game-card" data-category="shooter">
+          <span class="game-tag">Шутер</span>
+          <h3>Standoff 2</h3>
+          <p>Динамичные катки, поиск напарников в лобби и разбор хайлайтов.</p>
+        </article>
+        <article class="game-card" data-category="shooter">
+          <span class="game-tag">Battle Royale</span>
+          <h3>Free Fire</h3>
+          <p>Сборы сквадов, быстрые матчи и обмен игровыми фишками.</p>
+        </article>
+        <article class="game-card" data-category="shooter">
+          <span class="game-tag">Battle Royale</span>
+          <h3>PUBG</h3>
+          <p>Тактические высадки, командная связь в войсе и вечерние пати.</p>
+        </article>
+        <article class="game-card" data-category="sandbox">
+          <span class="game-tag">Платформа</span>
+          <h3>Roblox</h3>
+          <p>Мини-игры, режимы на компанию и весёлые посиделки без лишнего пафоса.</p>
+        </article>
+        <article class="game-card" data-category="sandbox">
+          <span class="game-tag">Песочница</span>
+          <h3>Minecraft</h3>
+          <p>Совместное выживание, стройки, идеи и спокойные сессии в голосе.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="channels">
+      <div class="block-header">
+        <h2>Карта каналов</h2>
+      </div>
+      <div class="two-col">
+        <ul class="channel-list">
+          <li class="channel-item">
+            <span class="channel-name">#инфо</span>
+            Важные новости, объявления и ключевая информация о сервере.
+          </li>
+          <li class="channel-item">
+            <span class="channel-name">#приветствие-сюда-после-правил</span>
+            Точка входа для новичков после ознакомления с правилами.
+          </li>
+          <li class="channel-item">
+            <span class="channel-name">#чат-всех</span>
+            Основной текстовый чат для общения на любые темы.
+          </li>
+          <li class="channel-item">
+            <span class="channel-name">#клипы-и-основные-моменты</span>
+            Лучшие моменты из каток, скриншоты и яркие записи.
+          </li>
+          <li class="channel-item">
+            <span class="channel-name">#игра-админа</span>
+            Активности, совместные катки и особые движухи от администрации.
+          </li>
+        </ul>
+
+        <ul class="channel-list">
+          <li class="channel-item voice">
+            <span class="channel-name">Голосовые лобби и комнаты</span>
+            Заходи в войс, чтобы позвать тиммейтов на катку или поболтать в компании.
+          </li>
+          <li class="channel-item voice">
+            <span class="channel-name">Порядок ролей</span>
+            Роль участника выдаётся автоматически, а модераторы назначаются вручную основателем.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="start-owner">
+      <div class="block-header">
+        <h2>Старт новичка и основатель</h2>
+      </div>
+      <div class="two-col">
+        <ol class="steps-list">
+          <li class="step-item"><strong>1. Зайди на сервер:</strong> перейди по приглашению и прочитай правила в <code>#инфо</code>.</li>
+          <li class="step-item"><strong>2. Получи роль участника:</strong> пройди выдачу роли участника, чтобы открыть доступ к общению.</li>
+          <li class="step-item"><strong>3. Загляни в приветствие:</strong> отметься в <code>#приветствие-сюда-после-правил</code> и напиши пару слов в <code>#чат-всех</code>.</li>
+          <li class="step-item"><strong>4. Найди компанию:</strong> выбери игру, загляни в голосовую комнату или делись моментами в <code>#клипы-и-основные-моменты</code>.</li>
+        </ol>
+
+        <div class="owner-box">
+          <span class="badge-king">KING // ОСНОВАТЕЛЬ</span>
+          <h3>Антон</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Создатель и главный координатор <strong>NEON//HUB</strong>. Следит за атмосферой, проводит игровые ивенты и вручную назначает модераторов.
+          </p>
+          <p style="color: var(--cyan); font-size: 0.85rem;">
+            Анонсы ближайших ивентов и совместных каток — в канале <code>#игра-админа</code> и <code>#инфо</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="anketa">
+      <div class="block-header">
+        <h2>Генератор анкет</h2>
+      </div>
+      <form id="anketaForm">
+        <div class="form-grid">
+          <label>
+            Тип анкеты
+            <select id="anketaType">
+              <option value="Поиск тиммейтов">Поиск тиммейтов</option>
+              <option value="Заявка в модераторы">Заявка в модераторы</option>
+            </select>
+          </label>
+          <label>
+            Твой ник
+            <input type="text" id="nickname" placeholder="Например, NeonRider" required />
+          </label>
+          <label>
+            Основная игра
+            <select id="gameSelect">
+              <option value="Standoff 2">Standoff 2</option>
+              <option value="Free Fire">Free Fire</option>
+              <option value="PUBG">PUBG</option>
+              <option value="Roblox">Roblox</option>
+              <option value="Minecraft">Minecraft</option>
+            </select>
+          </label>
+          <label>
+            О себе / часовой пояс / опыт
+            <input type="text" id="aboutInput" placeholder="Например, МСК +0, играю вечером, микрофон есть" required />
+          </label>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary">Сформировать текст</button>
+          <button type="button" class="btn btn-secondary" id="copyAnketaBtn">Скопировать анкету</button>
+        </div>
+      </form>
+      <div class="output-box" id="anketaOutput">Заполни поля выше и нажми «Сформировать текст», чтобы получить готовую анкету для Discord.</div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-card">
+      <h3 id="inviteModalTitle">Приглашение в NEON//HUB</h3>
+      <p>Скопируй ссылку или перейди напрямую в Discord-сервер.</p>
+      <div class="invite-row">
+        <input type="text" id="inviteLinkInput" value="https://discord.gg/YCwbgtqMF" readonly />
+        <button type="button" class="btn btn-secondary" id="copyInviteBtn">Копировать</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <a href="https://discord.gg/YCwbgtqMF" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть Discord</a>
+        <button type="button" class="btn btn-secondary" id="closeInviteBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Скопировано!</div>
+
+  <script>
+    const toastBox = document.getElementById("toastBox");
+    function showToast(message) {
+      toastBox.textContent = message;
+      toastBox.classList.add("show");
+      setTimeout(() => toastBox.classList.remove("show"), 2000);
+    }
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const gameCards = document.querySelectorAll(".game-card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        gameCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const inviteModal = document.getElementById("inviteModal");
+    document.getElementById("openInviteBtn").addEventListener("click", () => {
+      inviteModal.classList.add("open");
+    });
+    document.getElementById("closeInviteBtn").addEventListener("click", () => {
+      inviteModal.classList.remove("open");
+    });
+    inviteModal.addEventListener("click", (e) => {
+      if (e.target === inviteModal) inviteModal.classList.remove("open");
+    });
+
+    const inviteInput = document.getElementById("inviteLinkInput");
+    document.getElementById("copyInviteBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(inviteInput.value);
+        showToast("Ссылка скопирована!");
+      } catch {
+        inviteInput.select();
+        document.execCommand("copy");
+        showToast("Ссылка скопирована!");
+      }
+    });
+
+    const anketaForm = document.getElementById("anketaForm");
+    const anketaOutput = document.getElementById("anketaOutput");
+
+    function buildAnketaText() {
+      const type = document.getElementById("anketaType").value;
+      const nick = document.getElementById("nickname").value.trim() || "Без ника";
+      const game = document.getElementById("gameSelect").value;
+      const about = document.getElementById("aboutInput").value.trim() || "Не указано";
+      return `**NEON//HUB — ${type}**
+• **Ник:** ${nick}
+• **Игра:** ${game}
+• **О себе:** ${about}`;
+    }
+
+    anketaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      anketaOutput.textContent = buildAnketaText();
+      showToast("Анкета сформирована!");
+    });
+
+    document.getElementById("copyAnketaBtn").addEventListener("click", async () => {
+      const text = buildAnketaText();
+      anketaOutput.textContent = text;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Анкета скопирована!");
+      } catch {
+        showToast("Текст обновлён ниже");
+      }
+    });
+  </script>
+</body>
+</html>
